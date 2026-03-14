@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки — Свой браузер</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060816;
+      --card: rgba(12, 17, 35, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f7ff;
+      --muted: #93a0c4;
+      --accent: #6ea8ff;
+      --accent-2: #7ef7c7;
+      --danger: #ff6e8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, 'Segoe UI', Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(110, 168, 255, 0.14), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(126, 247, 199, 0.09), transparent 30%),
+        linear-gradient(160deg, #060816 0%, #0a1022 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 36px 24px 60px;
+    }
+
+    .page {
+      max-width: 660px;
+      margin: 0 auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    /* ── Header ── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .page-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      color: #04101e;
+      flex-shrink: 0;
+      box-shadow: 0 12px 28px rgba(110, 168, 255, 0.28);
+    }
+
+    .page-header h1 {
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 26px;
+      display: grid;
+      gap: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    /* ── Fields ── */
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field > label {
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .field small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 13px;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 140ms, background 140ms;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: rgba(110, 168, 255, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .field input::placeholder {
+      color: #5b6a8f;
+    }
+
+    .field select option {
+      background: #0d1426;
+    }
+
+    /* ── Buttons ── */
+    button {
+      border: 0;
+      border-radius: 13px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      height: 42px;
+      padding: 0 20px;
+      transition: background 140ms, opacity 140ms, color 140ms;
+    }
+
+    button:active {
+      opacity: 0.82;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(110, 168, 255, 0.22), rgba(126, 247, 199, 0.16));
+      color: var(--text);
+      border: 1px solid rgba(110, 168, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(110, 168, 255, 0.34), rgba(126, 247, 199, 0.26));
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+
+    .btn-danger-outline {
+      background: rgba(255, 110, 138, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(255, 110, 138, 0.22);
+    }
+
+    .btn-danger-outline:hover {
+      background: rgba(255, 110, 138, 0.22);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ── AdBlock toggle ── */
+    .adblock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 200ms;
+    }
+
+    .adblock-row.active {
+      border-color: rgba(110, 168, 255, 0.22);
+    }
+
+    .adblock-row-info h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .adblock-row-info p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 54px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: background 220ms;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 220ms;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .toggle-switch input:checked + .toggle-track {
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    .toggle-switch input:checked + .toggle-track::after {
+      transform: translateX(24px);
+    }
+
+    /* ── Whitelist ── */
+    .whitelist-add {
+      display: flex;
+      gap: 10px;
+    }
+
+    .whitelist-add input {
+      flex: 1;
+      height: 42px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 140ms;
+    }
+
+    .whitelist-add input:focus {
+      border-color: rgba(110, 168, 255, 0.5);
+    }
+
+    .whitelist-add input::placeholder {
+      color: #5b6a8f;
+    }
+
+    .whitelist-list {
+      display: grid;
+      gap: 7px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .whitelist-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .whitelist-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+    }
+
+    .whitelist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+    }
+
+    .whitelist-item span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .whitelist-item button {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 17px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .whitelist-item button:hover {
+      background: rgba(255, 110, 138, 0.16);
+      color: var(--danger);
+    }
+
+    .whitelist-empty {
+      padding: 10px 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── Обновления ── */
+
+    .update-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .update-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .update-row-info span {
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .update-row-info small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .update-status {
+      font-size: 12.5px;
+      color: var(--muted);
+      min-height: 18px;
+      text-align: center;
+    }
+
+    .update-progress-bar {
+      width: 100%;
+      height: 7px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .update-progress-bar.visible {
+      display: block;
+    }
+
+    .update-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 99px;
+      width: 0%;
+      transition: width 300ms;
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .about-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 13px 16px;
+    }
+
+    .about-item dt {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+
+    .about-item dd {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(10, 16, 34, 0.96);
+      border: 1px solid rgba(126, 247, 199, 0.32);
+      border-radius: 12px;
+      padding: 11px 22px;
+      font-size: 13px;
+      color: var(--accent-2);
+      opacity: 0;
+      transition: opacity 200ms, transform 200ms;
+      pointer-events: none;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div class="page-icon">⚙</div>
+      <div>
+        <h1>Настройки</h1>
+        <p>Свой браузер · конфигурация</p>
+      </div>
+    </div>
+
+    <!-- General -->
+    <div class="card">
+      <div class="card-title">Общие</div>
+
+      <div class="field">
+        <label for="home-url">Домашняя страница</label>
+        <input id="home-url" type="text" placeholder='internal или https://site.com'>
+        <small>Введите «internal» для встроенной стартовой страницы или полный URL своей страницы</small>
+      </div>
+
+      <div class="field">
+        <label for="search-engine">Поисковик по умолчанию</label>
+        <select id="search-engine">
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="google">Google</option>
+          <option value="yandex">Яндекс</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sleep-time">Пауза перед сном вкладки (сек)</label>
+        <input id="sleep-time" type="number" min="15" max="600" step="1">
+        <small>Неактивные вкладки засыпают и освобождают оперативную память. Минимум 15 сек, максимум 600 сек</small>
+      </div>
+
+      <div class="field">
+        <label for="optimization-mode">Режим оптимизации</label>
+        <select id="optimization-mode">
+          <option value="auto">Авто (по мощности устройства)</option>
+          <option value="low-power">Максимальная оптимизация</option>
+          <option value="normal">Обычный режим</option>
+        </select>
+        <small>
+          Авто — анализирует CPU и RAM, при слабом железе включает энергосбережение.<br>
+          Максимальная — всегда: без GPU, без анимаций, лимит процессов, агрессивный сон вкладок.<br>
+          Обычный — без ограничений.
+        </small>
+        <div id="hardware-info" style="margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: #93a0c4; line-height: 1.7;"></div>
+        <small id="restart-notice" style="color: #ffb86c; display: none;">⚠ Для полного применения Chromium-флагов требуется перезапуск браузера</small>
+      </div>
+
+      <div class="adblock-row" id="restore-tabs-row">
+        <div class="adblock-row-info">
+          <h3>Восстановление вкладок</h3>
+          <p>При запуске браузера открывать ранее открытые вкладки</p>
+        </div>
+        <label class="toggle-switch" title="Включить / выключить восстановление вкладок">
+          <input type="checkbox" id="restore-tabs-enabled">
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="save-general" class="btn-primary">Сохранить</button>
+        <button id="reset-general" class="btn-ghost">Сбросить по умолчанию</button>
+      </div>
+    </div>
+
+    <!-- AdBlock -->
+    <div class="card">
+      <div class="card-title">Блокировка рекламы</div>
+
+      <div class="adblock-row" id="adblock-row">
+        <div class="adblock-row-info">
+          <h3>AdBlock</h3>
+          <p>Блокировка рекламы, трекеров и видео-рекламы на сайтах</p>
+        </div>
+        <label class="toggle-switch" title="Включить / выключить AdBlock">
+          <input type="checkbox" id="adblock-enabled">
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label>Добавить сайт в белый список</label>
+        <div class="whitelist-add">
+          <input id="whitelist-input" type="text" placeholder="site.com">
+          <button id="whitelist-add-btn" class="btn-primary">Добавить</button>
+        </div>
+        <small>Сайты из белого списка работают без блокировки рекламы</small>
+      </div>
+
+      <div id="whitelist-list" class="whitelist-list"></div>
+    </div>
+
+    <!-- Данные и кэш -->
+    <div class="card">
+      <div class="card-title">Данные и кэш</div>
+
+      <div class="field">
+        <label>Размер кэша</label>
+        <div id="cache-size-info" style="padding: 12px 14px; border-radius: 13px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); font-size: 13px; color: #93a0c4;">
+          Загрузка...
+        </div>
+      </div>
+
+      <div class="actions" style="flex-wrap: wrap;">
+        <button id="clear-cache-btn" class="btn-primary">Очистить кэш</button>
+        <button id="clear-cache-storage-btn" class="btn-ghost">Кэш + хранилище</button>
+        <button id="clear-all-data-btn" class="btn-danger-outline">Очистить всё (включая cookies)</button>
+      </div>
+
+      <div class="field">
+        <button id="clear-history-btn" class="btn-ghost" style="width: fit-content;">Очистить историю посещений</button>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="card">
+      <div class="card-title">О браузере</div>
+      <dl class="about-grid">
+        <div class="about-item">
+          <dt>Название</dt>
+          <dd>Свой браузер</dd>
+        </div>
+        <div class="about-item">
+          <dt>Версия</dt>
+          <dd id="app-version">—</dd>
+        </div>
+        <div class="about-item">
+          <dt>Движок</dt>
+          <dd>Electron / Chromium</dd>
+        </div>
+        <div class="about-item">
+          <dt>AdBlock</dt>
+          <dd>Ghostery Engine</dd>
+        </div>
+      </dl>
+
+      <div class="update-row">
+        <div class="update-row-info">
+          <span>Обновления</span>
+          <small>Проверить наличие новой версии браузера</small>
+        </div>
+        <button id="check-updates-btn" class="btn-primary">Проверить</button>
+      </div>
+
+      <div class="update-progress-bar" id="upd-progress-bar">
+        <div class="update-progress-fill" id="upd-progress-fill"></div>
+      </div>
+      <div class="update-status" id="upd-status"></div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./settings-renderer.js"></script>
+</body>
+</html>

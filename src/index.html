@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свой браузер</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="titlebar">
+      <div class="brand-area">
+        <div class="brand-mark">S</div>
+        <div class="brand-copy">
+          <strong>Свой браузер</strong>
+          <span>Быстрый, аккуратный, удобный</span>
+        </div>
+      </div>
+
+      <div class="tabs-wrap">
+        <div id="tabs" class="tabs"></div>
+        <button id="new-tab" class="icon-button accent" title="Новая вкладка">+</button>
+      </div>
+
+      <div class="window-controls no-drag">
+        <div class="hamburger-wrap">
+          <button id="hamburger-menu" class="window-button hamburger-btn" title="Меню">
+            <span class="hamburger-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+          <div id="hamburger-dropdown" class="hamburger-dropdown hidden">
+            <button id="adblock-toggle" class="hamburger-item" title="Включить или выключить блокировку рекламы">
+              <span class="hamburger-item-icon">🛡</span> AdBlock: On
+            </button>
+            <button id="whitelist-toggle" class="hamburger-item" title="Белый список для текущего сайта">
+              <span class="hamburger-item-icon">☰</span> Whitelist
+            </button>
+            <button id="history-toggle" class="hamburger-item" title="История посещений (Ctrl+H)">
+              <span class="hamburger-item-icon">⏱</span> История
+            </button>
+            <button id="settings-toggle" class="hamburger-item" title="Настройки браузера">
+              <span class="hamburger-item-icon">⚙</span> Настройки
+            </button>
+            <button id="focus-address" class="hamburger-item" title="Перейти к адресной строке">
+              <span class="hamburger-item-icon">⌕</span> Фокус на адрес
+            </button>
+          </div>
+        </div>
+        <button id="minimize" class="window-button" title="Свернуть">—</button>
+        <button id="maximize" class="window-button" title="Развернуть">□</button>
+        <button id="close" class="window-button danger" title="Закрыть">✕</button>
+      </div>
+    </header>
+
+    <section class="toolbar no-drag">
+      <div class="nav-group">
+        <button id="back" class="icon-button" title="Назад">←</button>
+        <button id="forward" class="icon-button" title="Вперёд">→</button>
+        <button id="reload" class="icon-button" title="Обновить">↻</button>
+        <button id="home" class="icon-button" title="Домой">⌂</button>
+      </div>
+
+      <form id="address-form" class="address-form">
+        <div class="address-field">
+          <span class="address-icon">⌕</span>
+          <input id="address" type="text" autocomplete="off" spellcheck="false" placeholder="Введите адрес сайта или поисковый запрос">
+        </div>
+      </form>
+    </section>
+
+    <section id="whitelist-panel" class="whitelist-panel hidden no-drag" aria-live="polite">
+      <div class="whitelist-header">
+        <strong>Белый список</strong>
+        <span id="current-host">Сайт не определён</span>
+      </div>
+      <div class="whitelist-actions">
+        <button id="toggle-current-site" class="pill-button">Добавить текущий сайт</button>
+      </div>
+      <div id="whitelist-items" class="whitelist-items"></div>
+    </section>
+
+    <main class="browser-stage">
+      <div id="webviews" class="webviews"></div>
+    </main>
+  </div>
+
+  <!-- Контекстное меню -->
+  <nav id="ctx-menu" class="ctx-menu hidden" role="menu" aria-label="Контекстное меню"></nav>
+
+  <!-- Диалог обновлений -->
+  <div id="update-overlay" class="update-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="update-title">
+    <div class="update-dialog">
+      <div class="update-icon">↑</div>
+      <h2 class="update-title" id="update-title">Проверка обновлений</h2>
+      <p class="update-body" id="update-body">Ищем новую версию...</p>
+      <div class="update-progress-wrap hidden" id="update-progress-wrap">
+        <div class="update-progress-bar">
+          <div class="update-progress-fill" id="update-progress-fill"></div>
+        </div>
+        <span class="update-progress-label" id="update-progress-label">0%</span>
+      </div>
+      <div class="update-actions">
+        <button id="update-btn-primary" class="update-btn-primary">Обновить</button>
+        <button id="update-btn-dismiss" class="update-btn-ghost">Позже</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>История — Свой браузер</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060816;
+      --card: rgba(12, 17, 35, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f7ff;
+      --muted: #93a0c4;
+      --accent: #6ea8ff;
+      --accent-2: #7ef7c7;
+      --danger: #ff6e8a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, 'Segoe UI', Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(110, 168, 255, 0.14), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(126, 247, 199, 0.09), transparent 30%),
+        linear-gradient(160deg, #060816 0%, #0a1022 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 36px 24px 60px;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .page-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      color: #04101e;
+      flex-shrink: 0;
+      box-shadow: 0 12px 28px rgba(110, 168, 255, 0.28);
+    }
+
+    .page-header h1 { font-size: 23px; font-weight: 700; }
+    .page-header p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+    /* ── Поиск и действия ── */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-bar input {
+      flex: 1;
+      height: 44px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 13px;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 140ms;
+    }
+
+    .search-bar input:focus {
+      border-color: rgba(110, 168, 255, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .search-bar input::placeholder { color: #5b6a8f; }
+
+    .btn-danger {
+      border: 0;
+      border-radius: 13px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      height: 44px;
+      padding: 0 20px;
+      background: rgba(255, 110, 138, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(255, 110, 138, 0.22);
+      white-space: nowrap;
+      transition: background 140ms;
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 110, 138, 0.26);
+    }
+
+    /* ── Day groups ── */
+    .day-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .day-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .history-list {
+      display: grid;
+      gap: 2px;
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      transition: background 100ms;
+      cursor: pointer;
+    }
+
+    .history-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .history-time {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-info {
+      min-width: 0;
+    }
+
+    .history-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-url {
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .history-delete {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transition: opacity 100ms, background 100ms;
+    }
+
+    .history-item:hover .history-delete {
+      opacity: 1;
+    }
+
+    .history-delete:hover {
+      background: rgba(255, 110, 138, 0.16);
+      color: var(--danger);
+    }
+
+    /* ── Empty state ── */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state .empty-icon {
+      font-size: 48px;
+      margin-bottom: 14px;
+      opacity: 0.4;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ── Подтверждение удаления ── */
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    .confirm-dialog {
+      background: rgba(10, 14, 30, 0.98);
+      border: 1px solid rgba(255, 110, 138, 0.25);
+      border-radius: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      padding: 28px 26px 24px;
+      width: min(380px, calc(100vw - 48px));
+      text-align: center;
+    }
+
+    .confirm-dialog h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .confirm-dialog p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .confirm-actions button {
+      border: 0;
+      border-radius: 13px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      height: 42px;
+      padding: 0 22px;
+      transition: background 140ms;
+    }
+
+    .btn-confirm-danger {
+      background: rgba(255, 110, 138, 0.2);
+      color: var(--danger);
+      border: 1px solid rgba(255, 110, 138, 0.3);
+    }
+
+    .btn-confirm-danger:hover {
+      background: rgba(255, 110, 138, 0.35);
+    }
+
+    .btn-confirm-cancel {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+    }
+
+    .btn-confirm-cancel:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(10, 16, 34, 0.96);
+      border: 1px solid rgba(126, 247, 199, 0.32);
+      border-radius: 12px;
+      padding: 11px 22px;
+      font-size: 13px;
+      color: var(--accent-2);
+      opacity: 0;
+      transition: opacity 200ms, transform 200ms;
+      pointer-events: none;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-header">
+      <div class="page-icon">📖</div>
+      <div>
+        <h1>История</h1>
+        <p>Свой браузер · история посещений</p>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <input id="search-input" type="text" placeholder="Поиск по истории...">
+      <button id="clear-all-btn" class="btn-danger">Очистить всё</button>
+    </div>
+
+    <div id="history-container"></div>
+  </div>
+
+  <div id="confirm-overlay" class="confirm-overlay hidden">
+    <div class="confirm-dialog">
+      <h3>Очистить историю?</h3>
+      <p>Все записи истории посещений будут удалены. Это действие нельзя отменить.</p>
+      <div class="confirm-actions">
+        <button id="confirm-clear" class="btn-confirm-danger">Очистить</button>
+        <button id="confirm-cancel" class="btn-confirm-cancel">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./history-renderer.js"></script>
+</body>
+</html>

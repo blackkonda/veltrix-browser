@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Домашняя страница</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07101e;
+      --panel: rgba(14, 20, 40, 0.82);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f7ff;
+      --muted: #97a5c8;
+      --accent: #6ea8ff;
+      --accent-2: #7ef7c7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(110, 168, 255, 0.2), transparent 30%),
+        radial-gradient(circle at right, rgba(126, 247, 199, 0.16), transparent 28%),
+        linear-gradient(160deg, #07101e 0%, #0c1327 100%);
+      display: grid;
+      place-items: center;
+      padding: 30px;
+    }
+
+    .hero {
+      width: min(1080px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 34px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 22px 0 10px;
+      font-size: clamp(36px, 7vw, 62px);
+      line-height: 1;
+    }
+
+    p {
+      margin: 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(110, 168, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .card span {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="eyebrow">⚡ Готов к работе</div>
+    <h1>Красивый браузер для повседневной работы.</h1>
+    <p>
+      Открывайте сайты, ищите информацию и держите вкладки под контролем.
+      Для быстрого старта выбраны популярные сервисы.
+    </p>
+
+    <div class="grid">
+      <a class="card" href="https://www.google.com" target="_self">
+        <strong>Google</strong>
+        <span>Быстрый поиск и привычная стартовая точка.</span>
+      </a>
+      <a class="card" href="https://www.youtube.com" target="_self">
+        <strong>YouTube</strong>
+        <span>Видео, музыка, лекции и прямые эфиры.</span>
+      </a>
+      <a class="card" href="https://github.com" target="_self">
+        <strong>GitHub</strong>
+        <span>Код, проекты и командная работа в одном месте.</span>
+      </a>
+      <a class="card" href="https://habr.com" target="_self">
+        <strong>Habr</strong>
+        <span>Статьи, новости и полезные материалы по IT.</span>
+      </a>
+    </div>
+  </section>
+</body>
+</html>
